@@ -3,7 +3,11 @@ package br.com.senai.infob.backend.gestao_rede.services;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+import br.com.senai.infob.backend.gestao_rede.models.Usuario;
+
+@Service 
 public class UsuarioService {
     
     @Autowired 
@@ -11,7 +15,7 @@ public class UsuarioService {
 
     public boolean login(String email, String senha) {
         Usuario usuario = usuarioRepository.findByEmail(email);
-        if (email == usuario.getEmail() && senha == usuario.getSenha()) {
+        if (email == usuario.getNome() && senha == usuario.getSenha()) {
             return true;
         }
         return false;
