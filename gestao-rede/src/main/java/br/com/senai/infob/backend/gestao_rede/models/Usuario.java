@@ -19,6 +19,9 @@ public class Usuario {
     @Column(name="nome")
     private String nome;
 
+    @Column(name="email")
+    private String email;
+
     @Column(name="senha")
     private String senha;
 
@@ -28,9 +31,10 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(Integer id, String nome, String senha, String perfil) {
+    public Usuario(Integer id, String nome, String email, String senha, String perfil) {
         this.id = id;
         this.nome = nome;
+        this.email = email;
         this.senha = senha;
         this.perfil = perfil;
     }
@@ -51,6 +55,14 @@ public class Usuario {
         this.nome = nome;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public String getSenha() {
         return senha;
     }
@@ -67,4 +79,4 @@ public class Usuario {
         this.perfil = perfil;
     }
 
-}
+}   
