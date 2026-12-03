@@ -1,0 +1,43 @@
+package br.com.senai.infob.backend.gestao_rede.services;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class UsuarioService {
+    
+    @Autowired 
+    private UsuarioRepository usuarioRepository;
+
+    public boolean login(String email, String senha) {
+        Usuario usuario = usuarioRepository.findByEmail(email);
+        if (email == usuario.getEmail() && senha == usuario.getSenha()) {
+            return true;
+        }
+        return false;
+    }
+
+    public long contar(){
+        return usuarioRepository.count();
+    }
+
+    public Usuario buscarPorId(Integer id) {
+        return usuarioRepository.findById(id).get();
+    }
+
+    public List<Usuario> listar() {
+        return usuarioRepository.findAll();
+    }
+
+    public Usuario salvar(Usuario usuario) {
+        return usuarioRepository.save();
+    }
+
+    public Usuario atualizar(Integer id,Usuario usuario) {
+        return usuarioRepository.save(usuario);
+    }
+
+    public void delete(Integer id) {
+        usuarioRepository.deleteById(id);
+    }
+}
