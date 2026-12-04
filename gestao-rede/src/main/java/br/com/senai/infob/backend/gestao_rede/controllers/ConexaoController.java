@@ -32,7 +32,7 @@ public class ConexaoController {
         return conexaoService.listar();
     }
 
-    @GetMapping ("/buscar-por-id")
+    @GetMapping ("/buscar-por-id{id}")
     public Conexao buscarPorId(@PathVariable Integer id) {
         return conexaoService.buscarPorId(id);
     }

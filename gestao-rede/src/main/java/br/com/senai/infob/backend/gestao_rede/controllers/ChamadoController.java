@@ -32,7 +32,7 @@ public class ChamadoController {
         return chamadoService.listar();
     }
 
-    @GetMapping ("/buscar-por-id")
+    @GetMapping ("/buscar-por-id{id}")
     public Chamado buscarPorId(@PathVariable Integer id) {
         return chamadoService.buscarPorId(id);
     }
