@@ -22,7 +22,7 @@ public class Conexao {
     private String porta;
 
     @Column(name="codigo_cabo")
-    private String codigo_porta;
+    private String codigo_cabo;
 
     @Column(name="status")
     private String status;
@@ -38,11 +38,11 @@ public class Conexao {
     public Conexao() {
     }
 
-    public Conexao(Integer id, String porta, String codigo_porta, String status, Equipamento equipamento,
+    public Conexao(Integer id, String porta, String codigo_cabo, String status, Equipamento equipamento,
             PontoRede pontoRede) {
         this.id = id;
         this.porta = porta;
-        this.codigo_porta = codigo_porta;
+        this.codigo_cabo = codigo_cabo;
         this.status = status;
         this.equipamento = equipamento;
         this.pontoRede = pontoRede;
@@ -64,12 +64,12 @@ public class Conexao {
         this.porta = porta;
     }
 
-    public String getCodigo_porta() {
-        return codigo_porta;
+    public String getCodigo_cabo() {
+        return codigo_cabo;
     }
 
-    public void setCodigo_porta(String codigo_porta) {
-        this.codigo_porta = codigo_porta;
+    public void setCodigo_cabo(String codigo_cabo) {
+        this.codigo_cabo = codigo_cabo;
     }
 
     public String getStatus() {
