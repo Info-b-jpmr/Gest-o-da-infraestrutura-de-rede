@@ -16,8 +16,11 @@ public class UsuarioService {
 
     public boolean login(String email, String senha) {
         Usuario usuario = usuarioRepository.findByEmail(email);
-        if (email == usuario.getEmail() && senha == usuario.getSenha()) {
-            return true;
+        if (usuario != null) {
+            if (email.equals(usuario.getEmail()) && senha.equals(usuario.getSenha())) {
+                return true;
+            }
+            return false;
         }
         return false;
     }

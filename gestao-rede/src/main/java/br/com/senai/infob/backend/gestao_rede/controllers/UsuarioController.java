@@ -27,9 +27,9 @@ public class UsuarioController {
     public String login(@RequestParam String email, @RequestParam String senha) {
         boolean logou = usuarioService.login(email, senha);
         if (logou) {
-            return "Seu login falhou";
+            return "Login feito com sucesso!";
         }
-        return "Login feito com sucesso!";
+        return "Seu login falhou";
     }
 
     @GetMapping ("/contar")
@@ -37,7 +37,7 @@ public class UsuarioController {
         return usuarioService.contar();
     }
 
-    @GetMapping ("/buscar-por-id")
+    @GetMapping ("/buscar-por-id/{id}")
     public Usuario buscarPorId(@PathVariable Integer id) {
         return usuarioService.buscarPorId(id);
     }
