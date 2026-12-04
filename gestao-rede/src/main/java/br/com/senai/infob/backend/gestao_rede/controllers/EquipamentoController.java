@@ -37,7 +37,7 @@ public class EquipamentoController {
         return equipamentoService.buscarPorId(id);
     }
 
-    @PostMapping ("/abrir-chamado")
+    @PostMapping ("/cadastrar")
     public Equipamento salvar(@RequestBody Equipamento equipamento) {
         return equipamentoService.salvar(equipamento);
     }
