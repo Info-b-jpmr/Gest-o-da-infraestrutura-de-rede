@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity 
@@ -39,10 +40,18 @@ public class Chamado {
 
     @Column(name="tempoparada")
     private Integer tempoparada;
+    
+    @ManyToOne 
+    @JoinColumn(name="id_solicitante")
+    private Usuario solicitante;
+
+    @ManyToOne 
+    @JoinColumn(name="id_tecnico")
+    private Usuario tecnico;
 
     @ManyToMany 
     @JoinTable(
-        name="chamado_id",
+        name="chamado_equipamento",
         joinColumns = @JoinColumn(name="chamado_id",referencedColumnName="id"),
         inverseJoinColumns = @JoinColumn(name="equipamento_id",referencedColumnName="id")
     )
