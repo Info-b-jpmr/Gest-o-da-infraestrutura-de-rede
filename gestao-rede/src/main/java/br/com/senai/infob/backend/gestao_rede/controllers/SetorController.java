@@ -37,7 +37,7 @@ public class SetorController {
         return setorService.buscarPorId(id);
     }
 
-    @PostMapping ("/abrir-chamado")
+    @PostMapping ("/cadastrar")
     public Setor salvar(@RequestBody Setor setor) {
         return setorService.salvar(setor);
     }
