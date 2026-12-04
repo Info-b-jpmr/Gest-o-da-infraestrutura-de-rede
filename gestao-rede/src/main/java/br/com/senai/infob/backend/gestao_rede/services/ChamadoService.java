@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.senai.infob.backend.gestao_rede.models.Chamado;
+import br.com.senai.infob.backend.gestao_rede.repositories.ChamadoRepository;
 
 
 @Service 
@@ -27,7 +28,7 @@ public class ChamadoService {
     }
 
     public Chamado salvar(Chamado chamado) {
-        return chamadoRepository.save();
+        return chamadoRepository.save(chamado);
     }
 
     public Chamado atualizar(Integer id,Chamado chamado) {
