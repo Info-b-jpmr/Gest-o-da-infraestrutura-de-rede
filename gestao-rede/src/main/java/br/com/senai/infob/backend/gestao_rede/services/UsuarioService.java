@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.senai.infob.backend.gestao_rede.models.Usuario;
+import br.com.senai.infob.backend.gestao_rede.repositories.UsuarioRepository;
 
 @Service 
 public class UsuarioService {
@@ -34,7 +35,7 @@ public class UsuarioService {
     }
 
     public Usuario salvar(Usuario usuario) {
-        return usuarioRepository.save();
+        return usuarioRepository.save(usuario);
     }
 
     public Usuario atualizar(Integer id,Usuario usuario) {
