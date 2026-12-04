@@ -5,8 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import br.com.senai.infob.backend.gestao_rede.models.Usuario;
-
+import br.com.senai.infob.backend.gestao_rede.models.Chamado;
 
 
 @Service 
