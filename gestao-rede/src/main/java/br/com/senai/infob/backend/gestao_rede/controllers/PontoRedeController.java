@@ -32,7 +32,7 @@ public class PontoRedeController {
         return pontoRedeService.listar();
     }
 
-    @GetMapping ("/buscar-por-id")
+        @GetMapping ("/buscar-por-id{id}")
     public PontoRede buscarPorId(@PathVariable Integer id) {
         return pontoRedeService.buscarPorId(id);
     }

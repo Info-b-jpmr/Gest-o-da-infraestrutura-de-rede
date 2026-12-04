@@ -32,7 +32,7 @@ public class SetorController {
         return setorService.listar();
     }
 
-    @GetMapping ("/buscar-por-id")
+    @GetMapping ("/buscar-por-id/{id}")
     public Setor buscarPorId(@PathVariable Integer id) {
         return setorService.buscarPorId(id);
     }
