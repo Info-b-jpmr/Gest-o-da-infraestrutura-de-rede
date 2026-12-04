@@ -1,11 +1,14 @@
 package br.com.senai.infob.backend.gestao_rede.models;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -34,16 +37,21 @@ public class Equipamento {
     @JoinColumn(name="setor_id")
     private Setor setor;
 
+    @ManyToMany(mappedBy = "equipamentos")
+    private List<Chamado> chamados;
+
     public Equipamento() {
     }
 
-    public Equipamento(Integer id, String nome, String tipo, String endereco, String status, Setor setor) {
+    public Equipamento(Integer id, String nome, String tipo, String endereco, String status, Setor setor,
+            List<Chamado> chamados) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
         this.endereco = endereco;
         this.status = status;
         this.setor = setor;
+        this.chamados = chamados;
     }
 
     public Integer getId() {
@@ -92,6 +100,14 @@ public class Equipamento {
 
     public void setSetor(Setor setor) {
         this.setor = setor;
+    }
+
+    public List<Chamado> getChamados() {
+        return chamados;
+    }
+
+    public void setChamados(List<Chamado> chamados) {
+        this.chamados = chamados;
     }
     
 }
