@@ -61,7 +61,8 @@ public class Chamado {
     }
 
     public Chamado(Integer id, String descricao, String prioridade, String status, LocalDateTime tempoabertura,
-            LocalDateTime dataagendada, Integer tempoparada, List<Equipamento> equipamento) {
+            LocalDateTime dataagendada, Integer tempoparada, Usuario solicitante, Usuario tecnico,
+            List<Equipamento> equipamento) {
         this.id = id;
         this.descricao = descricao;
         this.prioridade = prioridade;
@@ -69,6 +70,8 @@ public class Chamado {
         this.tempoabertura = tempoabertura;
         this.dataagendada = dataagendada;
         this.tempoparada = tempoparada;
+        this.solicitante = solicitante;
+        this.tecnico = tecnico;
         this.equipamento = equipamento;
     }
 
@@ -128,6 +131,22 @@ public class Chamado {
         this.tempoparada = tempoparada;
     }
 
+    public Usuario getSolicitante() {
+        return solicitante;
+    }
+
+    public void setSolicitante(Usuario solicitante) {
+        this.solicitante = solicitante;
+    }
+
+    public Usuario getTecnico() {
+        return tecnico;
+    }
+
+    public void setTecnico(Usuario tecnico) {
+        this.tecnico = tecnico;
+    }
+
     public List<Equipamento> getEquipamento() {
         return equipamento;
     }
@@ -135,5 +154,4 @@ public class Chamado {
     public void setEquipamento(List<Equipamento> equipamento) {
         this.equipamento = equipamento;
     }
-
 }
