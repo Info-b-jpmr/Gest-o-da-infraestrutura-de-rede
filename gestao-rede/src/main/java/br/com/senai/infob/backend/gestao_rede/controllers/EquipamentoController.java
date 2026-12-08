@@ -32,7 +32,7 @@ public class EquipamentoController {
         return equipamentoService.listar();
     }
 
-    @GetMapping ("/buscar-por-id")
+    @GetMapping ("/buscar-por-id{id}")
     public Equipamento buscarPorId(@PathVariable Integer id) {
         return equipamentoService.buscarPorId(id);
     }
